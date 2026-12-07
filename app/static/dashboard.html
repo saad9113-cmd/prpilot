@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PRPilot | AI Code Review Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b1020;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #11182b;
+            border-right: 1px solid #202a40;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+            z-index: 10;
+        }
+
+        /* ROBOT LOGO */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 45px;
+        }
+
+        .robot-logo {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #292052, #493b91);
+            border: 1px solid #7965e8;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px #7965e833;
+            transition: 0.3s;
+        }
+
+        .robot-logo:hover {
+            transform: translateY(-4px) rotate(-5deg);
+            box-shadow: 0 0 25px #9178ff88;
+        }
+
+        .robot-logo svg {
+            width: 47px;
+            height: 47px;
+        }
+
+        .brand-name {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand-name span {
+            color: #a78bfa;
+        }
+
+        .brand-subtitle {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #8995ae;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        /* SIDEBAR MENU */
+
+        .menu-title {
+            color: #69758e;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            color: #9ba8c1;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .menu-item.active,
+        .menu-item:hover {
+            background: linear-gradient(90deg, #493b91, #30295d);
+            color: white;
+        }
+
+        .sidebar-bottom {
+            position: absolute;
+            bottom: 30px;
+            left: 20px;
+            right: 20px;
+            padding: 15px;
+            background: #1b2540;
+            border-radius: 12px;
+        }
+
+        .sidebar-bottom p {
+            font-size: 12px;
+            color: #9ba8c1;
+            line-height: 1.6;
+        }
+
+        .sidebar-bottom strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 35px 40px;
+        }
+
+        /* TOP BAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .topbar p {
+            color: #8995ae;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* ONLINE STATUS */
+
+        .status {
+            background: #102f2a;
+            border: 1px solid #1d6652;
+            padding: 10px 15px;
+            border-radius: 30px;
+            color: #4adea5;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            display: inline-block;
+            height: 8px;
+            width: 8px;
+            background: #4adea5;
+            border-radius: 50%;
+            margin-right: 7px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 #4adea588;
+            }
+
+            70% {
+                box-shadow: 0 0 0 8px #4adea500;
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 #4adea500;
+            }
+        }
+
+        /* WELCOME BANNER */
+
+        .welcome {
+            background: linear-gradient(110deg, #4936a5, #753fba, #332b76);
+            padding: 30px;
+            border-radius: 17px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Gemini-style symbol REMOVED */
+
+        .welcome h2 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #e0d8ff;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 8px 13px;
+            background: #ffffff20;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* STATISTICS */
+
+        .section-heading {
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #141d32;
+            border: 1px solid #25314b;
+            padding: 22px;
+            border-radius: 14px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #7965e8;
+            box-shadow: 0 10px 30px #00000025;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .purple {
+            background: #392d70;
+        }
+
+        .blue {
+            background: #173d64;
+        }
+
+        .green {
+            background: #164c3d;
+        }
+
+        .orange {
+            background: #634023;
+        }
+
+        .stat-card h3 {
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            color: #8995ae;
+            font-size: 12px;
+        }
+
+        /* ANALYTICS */
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: #141d32;
+            border: 1px solid #25314b;
+            border-radius: 14px;
+            padding: 23px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .panel-header h3 {
+            font-size: 15px;
+        }
+
+        .panel-header span {
+            color: #8995ae;
+            font-size: 11px;
+        }
+
+        .chart-container {
+            height: 240px;
+            position: relative;
+        }
+
+        /* RECENT REVIEWS */
+
+        .reviews-panel {
+            background: #141d32;
+            border: 1px solid #25314b;
+            border-radius: 14px;
+            padding: 23px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 450px;
+        }
+
+        th {
+            text-align: left;
+            color: #78849e;
+            font-size: 11px;
+            padding: 15px 10px;
+            border-bottom: 1px solid #29344b;
+        }
+
+        td {
+            padding: 17px 10px;
+            border-bottom: 1px solid #202b40;
+            font-size: 12px;
+            color: #d1d8e8;
+        }
+
+        .repo-name {
+            color: #b9a8ff;
+            font-weight: 600;
+        }
+
+        .badge {
+            background: #173e32;
+            color: #4adea5;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 10px;
+            color: #78849e;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #65718b;
+            font-size: 11px;
+            margin-top: 30px;
+            padding-bottom: 10px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 22px 15px;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h3 {
+                font-size: 23px;
+            }
+
+            .welcome {
+                padding: 22px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <!-- ROBOT LOGO -->
+
+        <div class="brand">
+
+            <div class="robot-logo">
+
+                <svg viewBox="0 0 100 100"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+                        <linearGradient id="robotGradient"
+                                        x1="0" y1="0"
+                                        x2="1" y2="1">
+
+                            <stop offset="0%" stop-color="#a78bfa"/>
+                            <stop offset="100%" stop-color="#6366f1"/>
+
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M50 12 V25"
+                          stroke="#a78bfa"
+                          stroke-width="5"
+                          stroke-linecap="round"/>
+
+                    <circle cx="50" cy="9" r="6"
+                            fill="#a78bfa"/>
+
+                    <rect x="15" y="27"
+                          width="70" height="57"
+                          rx="17"
+                          fill="url(#robotGradient)"/>
+
+                    <rect x="7" y="44"
+                          width="9" height="23"
+                          rx="4"
+                          fill="#8b7cf6"/>
+
+                    <rect x="84" y="44"
+                          width="9" height="23"
+                          rx="4"
+                          fill="#8b7cf6"/>
+
+                    <rect x="23" y="36"
+                          width="54" height="39"
+                          rx="11"
+                          fill="#17152f"/>
+
+                    <circle cx="39" cy="52"
+                            r="5"
+                            fill="#67e8f9"/>
+
+                    <circle cx="61" cy="52"
+                            r="5"
+                            fill="#67e8f9"/>
+
+                    <path d="M39 64 Q50 73 61 64"
+                          stroke="#a78bfa"
+                          stroke-width="3"
+                          fill="none"
+                          stroke-linecap="round"/>
+
+                    <path d="M42 85 V91 M58 85 V91"
+                          stroke="#a78bfa"
+                          stroke-width="4"
+                          stroke-linecap="round"/>
+
+                </svg>
+
+            </div>
+
+            <div class="brand-text">
+
+                <div class="brand-name">
+                    PR<span>Pilot</span>
+                </div>
+
+                <div class="brand-subtitle">
+                    AI CODE REVIEW
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="menu-title">
+            WORKSPACE
+        </div>
+
+        <a href="/" class="menu-item active">
+            ▦ Dashboard
+        </a>
+
+        <a href="#analytics" class="menu-item">
+            ◈ Analytics
+        </a>
+
+        <a href="#reviews" class="menu-item">
+            ⌘ Code Reviews
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <strong>Gemini AI</strong>
+
+            <p>
+                AI-powered code analysis platform.
+                Ready to review your code.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Dashboard Overview</h1>
+
+                <p>
+                    Monitor your AI-powered GitHub code reviews.
+                </p>
+
+            </div>
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+                System Online
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+
+        <section class="welcome">
+
+            <h2>Welcome to PRPilot</h2>
+
+            <p>
+                Your intelligent AI code reviewer.
+                Automatically detect bugs, identify security
+                vulnerabilities and improve code quality
+                using Google Gemini AI.
+            </p>
+
+            <span class="welcome-label">
+                POWERED BY GEMINI AI
+            </span>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <h2 class="section-heading">
+            Performance Overview
+        </h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">⌘</div>
+
+                <h3 id="prs">0</h3>
+
+                <p>Total PRs Reviewed</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">◈</div>
+
+                <h3 id="comments">0</h3>
+
+                <p>Comments Posted</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">⚡</div>
+
+                <h3 id="avg">0.0s</h3>
+
+                <p>Average Review Time</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">✦</div>
+
+                <h3 id="efficiency">0%</h3>
+
+                <p>Reviews With Comments</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+
+        <section class="analytics-grid" id="analytics">
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Review Analytics</h3>
+
+                    <span>Latest 10 reviews</span>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="reviewChart"></canvas>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Review Summary</h3>
+
+                    <span>Overview</span>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="summaryChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT REVIEWS -->
+
+        <section class="reviews-panel" id="reviews">
+
+            <div class="panel-header">
+
+                <h3>Recent Code Reviews</h3>
+
+                <span>Latest activity</span>
+
+            </div>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>REPOSITORY</th>
+                        <th>PR NUMBER</th>
+                        <th>COMMENTS</th>
+                        <th>TIME</th>
+                        <th>STATUS</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="reviewTable">
+
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No reviews yet. Waiting for your first GitHub PR.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            PRPilot © 2026 | Intelligent AI Code Review Platform
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    let reviewChart;
+    let summaryChart;
+
+    async function loadDashboard() {
+
+        try {
+
+            const response = await fetch('/api/stats');
+
+            if (!response.ok) {
+                throw new Error("Unable to fetch statistics");
+            }
+
+            const stats = await response.json();
+
+            const recent = stats.recent || [];
+
+            const prs = Number(stats.prs) || 0;
+            const comments = Number(stats.comments) || 0;
+            const avg = Number(stats.avg_seconds) || 0;
+
+            // UPDATE STATISTICS
+
+            document.getElementById('prs').textContent = prs;
+
+            document.getElementById('comments').textContent = comments;
+
+            document.getElementById('avg').textContent =
+                avg.toFixed(1) + 's';
+
+            // REVIEW PERCENTAGE
+
+            const activeReviews = recent.filter(
+                review => Number(review.comments_posted) > 0
+            ).length;
+
+            document.getElementById('efficiency').textContent =
+                recent.length
+                    ? Math.round(activeReviews / recent.length * 100) + '%'
+                    : '0%';
+
+            // RECENT REVIEWS TABLE
+
+            const table = document.getElementById('reviewTable');
+
+            if (recent.length === 0) {
+
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No reviews yet. Waiting for your first GitHub PR.
+                        </td>
+                    </tr>
+                `;
+
+            } else {
+
+                table.innerHTML = recent.map(review => `
+
+                    <tr>
+
+                        <td class="repo-name">
+                            ${escapeHTML(review.repo)}
+                        </td>
+
+                        <td>#${Number(review.pr)}</td>
+
+                        <td>${Number(review.comments_posted)}</td>
+
+                        <td>${Number(review.duration_s).toFixed(1)}s</td>
+
+                        <td>
+                            <span class="badge">Completed</span>
+                        </td>
+
+                    </tr>
+
+                `).join('');
+
+            }
+
+            // REVIEW BAR CHART
+
+            if (reviewChart) {
+                reviewChart.destroy();
+            }
+
+            reviewChart = new Chart(
+                document.getElementById('reviewChart'),
+                {
+
+                    type: 'bar',
+
+                    data: {
+
+                        labels: recent.map(
+                            r => r.repo.split('/').pop() + ' #' + r.pr
+                        ).reverse(),
+
+                        datasets: [{
+
+                            label: 'Comments Posted',
+
+                            data: recent.map(
+                                r => Number(r.comments_posted)
+                            ).reverse(),
+
+                            backgroundColor: '#9178ff',
+                            borderRadius: 7,
+                            borderSkipped: false
+
+                        }]
+
+                    },
+
+                    options: {
+
+                        responsive: true,
+                        maintainAspectRatio: false,
+
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+
+                        scales: {
+
+                            x: {
+                                ticks: {
+                                    color: '#9ba8c1'
+                                },
+                                grid: {
+                                    display: false
+                                }
+                            },
+
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    color: '#9ba8c1',
+                                    precision: 0
+                                },
+                                grid: {
+                                    color: '#29344b'
+                                }
+                            }
+
+                        }
+
+                    }
+
+                }
+            );
+
+            // SUMMARY DOUGHNUT CHART
+
+            if (summaryChart) {
+                summaryChart.destroy();
+            }
+
+            summaryChart = new Chart(
+                document.getElementById('summaryChart'),
+                {
+
+                    type: 'doughnut',
+
+                    data: {
+
+                        labels: [
+                            'Reviews with comments',
+                            'Reviews without comments'
+                        ],
+
+                        datasets: [{
+
+                            data: [
+                                activeReviews,
+                                Math.max(0, recent.length - activeReviews)
+                            ],
+
+                            backgroundColor: [
+                                '#9178ff',
+                                '#25314b'
+                            ],
+
+                            borderWidth: 0,
+                            hoverOffset: 8
+
+                        }]
+
+                    },
+
+                    options: {
+
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '72%',
+
+                        plugins: {
+
+                            legend: {
+
+                                position: 'bottom',
+
+                                labels: {
+                                    color: '#c4cce0',
+                                    padding: 18
+                                }
+
+                            }
+
+                        }
+
+                    }
+
+                }
+            );
+
+        }
+
+        catch (error) {
+
+            console.error("Dashboard error:", error);
+
+        }
+
+    }
+
+
+    // HTML SECURITY
+
+    function escapeHTML(value) {
+
+        return String(value ?? '').replace(
+            /[&<>"']/g,
+            char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[char]
+        );
+
+    }
+
+
+    // INITIAL LOAD
+
+    loadDashboard();
+
+
+    // AUTO REFRESH EVERY 30 SECONDS
+
+    setInterval(loadDashboard, 30000);
+
+</script>
+
+</body>
+</html>

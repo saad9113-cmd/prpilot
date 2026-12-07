@@ -1,0 +1,13 @@
+venv/
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.pem.*
+*.db
+__pycache__/
+.pytest_cache/
+.idea/
+check.py
+check_llm.py

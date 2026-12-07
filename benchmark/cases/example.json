@@ -1,0 +1,7 @@
+{
+    "file": "orders.js",
+
+    "patch": "@@ -0,0 +1,3 @@\n+app.get('/order/:id', async (req, res) => {\n+ const q = \"SELECT * FROM orders WHERE id = \" + req.params.id;\n+});",
+
+    "bug_lines": [2]
+}
