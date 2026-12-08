@@ -1,0 +1,7 @@
+{
+  "file": "app.js",
+  "patch": "@@ -0,0 +1,1 @@\n+res.send(\"<h1>Hello \" + req.query.name + \"</h1>\");",
+  "bug_lines": [
+    1
+  ]
+}

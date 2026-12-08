@@ -1,0 +1,5 @@
+{
+  "file": "app.py",
+  "patch": "@@ -0,0 +1,2 @@\n+def full_name(first: str, last: str) -> str:\n+    return f\"{first} {last}\"",
+  "bug_lines": []
+}

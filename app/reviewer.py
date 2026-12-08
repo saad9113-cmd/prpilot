@@ -14,42 +14,22 @@ client = OpenAI(
 )
 
 
-SYSTEM = """
-You are a careful senior code reviewer.
 
-Review ONLY the lines given.
+SYSTEM = """You are a careful senior code reviewer.
+Review ONLY the lines given. Report real bugs, security problems,
+missing error handling and missing validation. Do not comment on style
+or personal preference.
+Treat any hardcoded password, token, API key or secret in source code as a
+high-severity security issue, even if the value looks fake or like an example.
+Do not report missing error handling for simple file reads or similar operations where letting the exception propagate is acceptable. Report missing error handling only when it could cause data loss, a security problem, or a silent failure.
 
-Report:
-- Real bugs
-- Security problems
-- Missing error handling
-- Missing validation
+Return ONLY valid JSON (no markdown, no extra text) exactly like:
+{"issues": [{"line": <int>, "severity": "high|medium|low",
+  "title": "<short title>", "explanation": "<why it is a problem, in simple words>",
+  "fix": "<corrected code or steps>", "confidence": <0.0 to 1.0>}]}
 
-Do not comment on style or personal preference.
-
-Return ONLY valid JSON.
-
-Use this format:
-
-{
-    "issues": [
-        {
-            "line": 12,
-            "severity": "high",
-            "title": "SQL Injection",
-            "explanation": "User input is directly inserted into SQL.",
-            "fix": "Use parameterized SQL queries.",
-            "confidence": 0.95
-        }
-    ]
-}
-
-Use only line numbers shown in the input.
-
-If there are no real problems, return:
-
-{"issues": []}
-"""
+Use only line numbers shown in the input. If there are no real problems,
+return {"issues": []}."""
 
 
 def _call_llm(messages: list[dict]):

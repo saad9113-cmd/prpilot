@@ -1,0 +1,5 @@
+{
+  "file": "app.js",
+  "patch": "@@ -0,0 +1,1 @@\n+const total = prices.reduce((s, p) => s + p, 0);",
+  "bug_lines": []
+}

@@ -1,0 +1,7 @@
+{
+  "file": "app.py",
+  "patch": "@@ -0,0 +1,4 @@\n+try:\n+    save_order(order)\n+except Exception:\n+    pass",
+  "bug_lines": [
+    3
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "file": "app.py",
+  "patch": "@@ -0,0 +1,2 @@\n+def ping(host):\n+    os.system(\"ping \" + host)",
+  "bug_lines": [
+    2
+  ]
+}

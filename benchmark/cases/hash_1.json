@@ -1,0 +1,7 @@
+{
+  "file": "app.py",
+  "patch": "@@ -0,0 +1,2 @@\n+def store(password):\n+    db.save(hashlib.md5(password.encode()).hexdigest())",
+  "bug_lines": [
+    2
+  ]
+}

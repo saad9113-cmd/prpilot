@@ -1,0 +1,5 @@
+{
+  "file": "app.py",
+  "patch": "@@ -0,0 +1,4 @@\n+def average(nums):\n+    if not nums:\n+        return 0\n+    return sum(nums) / len(nums)",
+  "bug_lines": []
+}

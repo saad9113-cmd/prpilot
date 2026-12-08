@@ -1,0 +1,7 @@
+{
+  "file": "app.py",
+  "patch": "@@ -0,0 +1,2 @@\n+def calc(user_input):\n+    return eval(user_input)",
+  "bug_lines": [
+    2
+  ]
+}

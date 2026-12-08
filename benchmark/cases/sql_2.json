@@ -1,0 +1,7 @@
+{
+  "file": "app.py",
+  "patch": "@@ -0,0 +1,1 @@\n+cursor.execute(\"SELECT * FROM users WHERE name = '\" + name + \"'\")",
+  "bug_lines": [
+    1
+  ]
+}

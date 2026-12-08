@@ -1,0 +1,5 @@
+{
+  "file": "app.py",
+  "patch": "@@ -0,0 +1,2 @@\n+def add(a: int, b: int) -> int:\n+    return a + b",
+  "bug_lines": []
+}

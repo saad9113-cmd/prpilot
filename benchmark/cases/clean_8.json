@@ -1,0 +1,5 @@
+{
+  "file": "app.py",
+  "patch": "@@ -0,0 +1,4 @@\n+def add_item(item, bucket=None):\n+    bucket = [] if bucket is None else bucket\n+    bucket.append(item)\n+    return bucket",
+  "bug_lines": []
+}

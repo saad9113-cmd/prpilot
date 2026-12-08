@@ -1,0 +1,5 @@
+{
+  "file": "app.py",
+  "patch": "@@ -0,0 +1,1 @@\n+cursor.execute(\"SELECT * FROM users WHERE id = %s\", (user_id,))",
+  "bug_lines": []
+}

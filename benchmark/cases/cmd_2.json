@@ -1,0 +1,7 @@
+{
+  "file": "app.js",
+  "patch": "@@ -0,0 +1,1 @@\n+exec(\"convert \" + req.query.file + \" out.png\");",
+  "bug_lines": [
+    1
+  ]
+}

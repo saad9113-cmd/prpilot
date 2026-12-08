@@ -1,0 +1,5 @@
+{
+  "file": "app.js",
+  "patch": "@@ -0,0 +1,1 @@\n+const evens = numbers.filter(n => n % 2 === 0);",
+  "bug_lines": []
+}

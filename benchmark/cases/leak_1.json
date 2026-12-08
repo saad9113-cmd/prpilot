@@ -1,0 +1,7 @@
+{
+  "file": "app.py",
+  "patch": "@@ -0,0 +1,3 @@\n+def first_line(p):\n+    f = open(p)\n+    return f.readline()",
+  "bug_lines": [
+    2
+  ]
+}

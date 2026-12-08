@@ -1,0 +1,7 @@
+{
+  "file": "app.js",
+  "patch": "@@ -0,0 +1,3 @@\n+async function load(id) {\n+  const user = fetchUser(id);\n+  return user.name; }",
+  "bug_lines": [
+    2
+  ]
+}

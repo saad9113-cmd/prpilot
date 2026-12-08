@@ -1,0 +1,7 @@
+{
+  "file": "app.js",
+  "patch": "@@ -0,0 +1,3 @@\n+function sum(a) { let s = 0;\n+  for (let i = 0; i <= a.length; i++) s += a[i];\n+  return s; }",
+  "bug_lines": [
+    2
+  ]
+}

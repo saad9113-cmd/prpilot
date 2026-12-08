@@ -1,0 +1,7 @@
+{
+  "file": "app.js",
+  "patch": "@@ -0,0 +1,1 @@\n+element.innerHTML = location.hash.slice(1);",
+  "bug_lines": [
+    1
+  ]
+}

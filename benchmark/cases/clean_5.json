@@ -1,0 +1,5 @@
+{
+  "file": "app.js",
+  "patch": "@@ -0,0 +1,1 @@\n+element.textContent = userName;",
+  "bug_lines": []
+}
