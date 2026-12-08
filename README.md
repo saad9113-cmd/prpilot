@@ -80,11 +80,27 @@ pytest
 
 ## Benchmark
 
+30 hand-made snippets: 20 with a planted bug, 10 clean. Model: gemini-3.5-flash-lite.
+
 Run:
 
-python -m benchmark.run_benchmark gemini-2.5-flash
+```bash
+python -m benchmark.make_cases
+python -m benchmark.run_benchmark gemini-3.5-flash-lite
+```
 
-## Dashboard
+| Prompt version | Detection | False-alarm share |
+|---|---|---|
+| Baseline | 90% (18/20) | 0% |
+| + hardcoded-secrets rule | 100% (20/20) | 5% |
+| + error-handling rule (2 runs) | 95 to 100% | 0 to 10% |
+
+Findings:
+- Results vary slightly between runs of the same prompt.
+- The confidence filter (0.5, 0.7, 0.9) changed nothing, because the model rated nearly every comment 0.9 or higher.
+- One miss in run 2 was a one-line offset (flagged `pass` instead of `except`), not a missed bug.
+
+Limitations: the benchmark is small and synthetic, and the prompt was tuned on the same cases, so scores on real-world code are likely lower. Full notes are in `Results.md`.
 
 Open:
 
