@@ -7,8 +7,14 @@ GITHUB_APP_ID = os.environ["GITHUB_APP_ID"]
 
 GITHUB_WEBHOOK_SECRET = os.environ["GITHUB_WEBHOOK_SECRET"]
 
-with open(os.environ["GITHUB_PRIVATE_KEY_PATH"]) as f:
-    GITHUB_PRIVATE_KEY = f.read()
+_key = os.environ.get("GITHUB_PRIVATE_KEY")
+if _key:
+    # on Render: the key comes from an environment variable, with \n for line breaks
+    GITHUB_PRIVATE_KEY = _key.replace("\\n", "\n")
+else:
+    # on your laptop: the key comes from the .pem file
+    with open(os.environ["GITHUB_PRIVATE_KEY_PATH"]) as f:
+        GITHUB_PRIVATE_KEY = f.read()
 
 LLM_API_KEY = os.environ["LLM_API_KEY"]
 
