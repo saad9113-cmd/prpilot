@@ -6,3 +6,4 @@ cryptography
 openai
 python-dotenv
 pytest
+psycopg[binary]
